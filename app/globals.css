@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+/* 1. THEME VARIABLES (MODERN PALETTE) */
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  /* Accent color handles the theme switching logic in the component */
+  --accent: #6366f1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #020617;
+    --foreground: #f8fafc;
+  }
+}
+
+/* 2. TAILWIND V4 CONFIGURATION */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular;
+}
+
+/* 3. BASE RESET & SMOOTHING */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body {
+  height: 100vh;
+  width: 100vw;
+  margin: 0;
+  padding: 0;
+  /* Scroll ko disable kar rahe hain taaki white area na dikhe */
+  overflow: hidden;
+  position: fixed;
+}
+
+body {
+  /* Gradient ko fixed kar diya aur background-size cover rakha */
+  background: radial-gradient(circle at center, #1e293b 0%, #020617 100%);
+  background-attachment: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 5. CUSTOM SCROLLBAR (Recruiter ko details pasand aati hain) */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* 6. TYPOGRAPHY UPDATES */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+/* 7. SELECTION COLOR */
+::selection {
+  background: var(--accent);
+  color: white;
+}
